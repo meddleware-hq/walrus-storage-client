@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.38] - 2026-12-12
+
+### Added
+- The portable blob list (FU-0186): `blobListToJson` and `blobListToCsv` write an owner's blobs in a versioned JSON document (`meddleware.walrus-blob-list/1`) or an RFC 4180 CSV table; `parseBlobListJson` and `parseBlobListCsv` read them back and refuse a file they cannot fully check (`BlobListFormatError`). A blob id that starts like a spreadsheet formula is guarded in the CSV and unguarded on import. The format is published as `schemas/walrus-blob-list.schema.json`; round-trip and refusal tests prove it.
+
 ## [0.0.37] - 2026-12-10
 
 ### Fixed

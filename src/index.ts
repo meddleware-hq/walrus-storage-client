@@ -52,6 +52,21 @@ export type { ExtendOptions, CertifyOptions, StorageCost } from './manage.js'
 export { fetchOwnedWalrusBlobs } from './query.js'
 export type { OwnedBlob } from './query.js'
 
+// The portable blob list (FU-0186): a JSON document and a CSV table of an owner's blobs, each with a reader that refuses anything it cannot fully check.
+export {
+  BLOB_LIST_SCHEMA,
+  BLOB_LIST_COLUMNS,
+  MAX_BLOB_LIST_ROWS,
+  MAX_BLOB_LIST_TEXT,
+  BlobListFormatError,
+  blobListDocument,
+  blobListToJson,
+  blobListToCsv,
+  parseBlobListJson,
+  parseBlobListCsv,
+} from './export.js'
+export type { BlobListDocument, BlobListContext, ParsedBlobList } from './export.js'
+
 // Access proofs for a relay that runs behind the access-gate gateway (the protocol itself is in `@meddleware/access-gate-gateway-client`).
 export {
   personalMessage,

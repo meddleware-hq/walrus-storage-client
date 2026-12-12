@@ -1,6 +1,6 @@
 {
   "name": "@meddleware/walrus-storage-client",
-  "version": "0.0.37",
+  "version": "0.0.38",
   "homepage": "https://docs.meddleware.co.uk/blockchain/sui/walrus-storage/",
   "type": "module",
   "description": "Walrus decentralised storage client and asset management utilities for Sui applications.",
@@ -19,6 +19,7 @@
   "files": [
     "src",
     "dist",
+    "schemas",
     "CHANGELOG.md",
     "SECURITY.md"
   ],

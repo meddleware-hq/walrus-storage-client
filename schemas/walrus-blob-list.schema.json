@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meddleware.dev/schemas/walrus-blob-list-1.schema.json",
+  "title": "Walrus blob list, version 1",
+  "description": "The blobs a Sui address owned on a Walrus network, as exported by @meddleware/walrus-storage-client. Public chain data: nothing secret. The CSV form has the same columns as the blob members, in this order, with a header row (RFC 4180, CRLF, UTF-8).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "exportedAt", "blobs"],
+  "properties": {
+    "schema": { "const": "meddleware.walrus-blob-list/1" },
+    "network": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,30}$", "description": "testnet or mainnet." },
+    "owner": { "type": "string", "pattern": "^0x[0-9a-f]{64}$", "description": "The Sui address that owned the blobs." },
+    "exportedAt": { "type": "string", "format": "date-time", "pattern": "Z$", "description": "RFC 3339, UTC." },
+    "blobs": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["objectId", "blobId", "size", "startEpoch", "endEpoch", "certified", "deletable"],
+        "properties": {
+          "objectId": { "type": "string", "pattern": "^0x[0-9a-f]{64}$", "description": "The on-chain Blob object id." },
+          "blobId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$", "description": "The id the aggregator takes (GET /v1/blobs/<blobId>): 32 bytes, unpadded base64url." },
+          "size": { "type": "integer", "minimum": 0, "description": "Bytes." },
+          "startEpoch": { "type": "integer", "minimum": 0, "description": "Epoch at which the storage reservation starts." },
+          "endEpoch": { "type": "integer", "minimum": 0, "description": "Epoch at which the storage expires; not before startEpoch." },
+          "certified": { "type": "boolean" },
+          "deletable": { "type": "boolean", "description": "Whether the owner can delete it before expiry." }
+        }
+      }
+    }
+  }
+}
