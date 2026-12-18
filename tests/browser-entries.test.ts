@@ -31,8 +31,8 @@ function graph(entry: string): { files: Set<string>; nodeImports: string[] } {
 }
 
 describe('browser entries', () => {
-  // The three entries an app bundles for the browser.
-  for (const entry of ['index.ts', 'flow.ts', 'http.ts']) {
+  // The four entries an app bundles for the browser.
+  for (const entry of ['index.ts', 'flow.ts', 'http.ts', 'export.ts']) {
     it(`${entry} reaches no node: import`, () => {
       const { files, nodeImports } = graph(entry)
       expect(files.size).toBeGreaterThan(0)

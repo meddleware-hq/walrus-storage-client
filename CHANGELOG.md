@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.40] - 2026-12-18
+
+### Added
+
+- The `./export` entry: the blob list as JSON and CSV (`blobListToJson`, `blobListToCsv` and their readers), with no import of the Walrus SDK. An app that only needs the download can import it without pulling the SDK into its first bundle (the root entry still exports the same names).
+
 ## [0.0.39] - 2026-12-18
 
 ### Added

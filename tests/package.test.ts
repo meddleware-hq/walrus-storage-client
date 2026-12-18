@@ -16,7 +16,7 @@ const pkg = JSON.parse(readFileSync(root('package.json'), 'utf8')) as {
 
 describe('package.json', () => {
   it('ships a types condition and the source for every entry point', () => {
-    expect(Object.keys(pkg.exports).sort()).toEqual(['.', './flow', './http', './node'])
+    expect(Object.keys(pkg.exports).sort()).toEqual(['.', './export', './flow', './http', './node'])
     for (const [subpath, target] of Object.entries(pkg.exports)) {
       const name = subpath === '.' ? 'index' : subpath.slice(2)
       expect(target).toEqual({ types: `./dist/${name}.d.ts`, default: `./src/${name}.ts` })

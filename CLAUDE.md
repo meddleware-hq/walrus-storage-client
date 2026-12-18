@@ -7,6 +7,7 @@
   at the source):
   - `"."` → `src/index.ts`, browser-safe;
   - `"./flow"` → `src/flow.ts`, the upload orchestrator, lazy about wasm;
+  - `"./export"` → `src/export.ts`, the portable blob list (JSON and CSV) with no SDK import, so an app can use it without pulling the Walrus client into its first bundle;
   - `"./http"` → `src/http.ts`, publisher and aggregator over plain `fetch`;
   - `"./node"` → `src/node.ts`, Node.js only (filesystem utilities).
 
