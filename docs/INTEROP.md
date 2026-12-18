@@ -8,7 +8,6 @@ This page lists what the project speaks today, what is planned, what was conside
 
 - The Walrus and Sui public interfaces
 - The upload relay's documented HTTP interface
-- The blob list as versioned JSON (published JSON Schema 2020-12) or CSV (RFC 4180, with a spreadsheet-formula guard), RFC 3339 times, round-trip tested
 
 ## Planned
 
