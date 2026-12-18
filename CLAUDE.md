@@ -59,7 +59,7 @@ src/upload.ts   uploadBytes, createUploadFlow (browser-safe multi-step), uploadI
 src/manage.ts   extendBlobLifetime, setBlobAttributes, readBlobAttributes (+ *Transaction variants returning an unsigned Transaction)
 src/query.ts    fetchOwnedWalrusBlobs (dynamic type resolution)
 src/access.ts   challenge/proof construction for the NFT-gated relay (createRelayAccessToken, buildAccessProofToken, fetchRelayChallenge) and uploadFailureMessage (plain words for a gateway refusal)
-src/flow.ts     `./flow`: runBlobUpload and the resume conventions; conflict handling via access-gate-gateway-client's parseGatewayError
+src/flow.ts     `./flow`: runBlobUpload, the resume conventions and uploadFailureMessage (re-exported from access.ts); conflict handling via access-gate-gateway-client's parseGatewayError
 src/http.ts     `./http`: publisher store and aggregator read over fetch; https only, bounded responses, no redirects
 src/node.ts     `./node`: Node-only filesystem upload (uploadLocalFile)
 tests/          vitest unit tests (mocked client), packaging and release-gate tests; tests/integration is the localnet suite

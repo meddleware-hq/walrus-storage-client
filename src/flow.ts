@@ -26,6 +26,9 @@ import type { ClientWithCoreApi } from '@mysten/sui/client'
 import { fetchRelayChallenge } from './access.js'
 import { assertEpochs } from './limits.js'
 
+// The words for a failed upload live in `access.ts`; the widget imports them from here because `./flow` is the entry that keeps the wasm out of an app's first bundle.
+export { uploadFailureMessage } from './access.js'
+
 // ── Progress ─────────────────────────────────────────────────────────────────
 
 /** Phases of an upload, in journey order (`access` only for gated uploads). */
