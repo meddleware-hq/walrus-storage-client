@@ -26,6 +26,7 @@ import {
   encodeAccessProof,
   buildAccessProof,
   fetchChallenge,
+  describeGatewayRefusal,
 } from '@meddleware/access-gate-gateway-client'
 
 // ── Re-exports under Walrus-client aliases ────────────────────────────────────
@@ -102,4 +103,18 @@ export async function createRelayAccessToken(opts: {
     // Only for a single-use gateway: the consume line is part of the signed message, so omitting it is also meaningful.
     ...(opts.consumeDigest ? { consumeDigest: opts.consumeDigest } : {}),
   })
+}
+
+/**
+ * The words to show for a failed upload or access step: when the gateway in front of the relay refused (found in `e` or its `cause` chain), its plain sentence and
+ * next step from `@meddleware/access-gate-gateway-client`'s table; otherwise whatever `fallback` makes of the error (a wallet rejection, a storage node's answer
+ * and a network failure keep their own words). The status and the gateway's developer wording are never shown (FU-0280, the copy standard).
+ *
+ * @param e - whatever the upload threw
+ * @param fallback - turns any other error into text (an app passes its own `errorMessage`)
+ */
+export function uploadFailureMessage(e: unknown, fallback: (e: unknown) => string): string {
+  const refusal = describeGatewayRefusal(e)
+  // One line: what happened, then what to do.
+  return refusal ? `${refusal.sentence} ${refusal.next}` : fallback(e)
 }

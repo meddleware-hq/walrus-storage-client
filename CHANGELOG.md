@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.39] - 2026-12-18
+
+### Added
+
+- `uploadFailureMessage(e, fallback)`: the words an app shows for a failed upload. A refusal by the access gate in front of the relay, found in the error or its `cause` chain, reads as a plain sentence and next step from `@meddleware/access-gate-gateway-client` 0.0.26 (`describeGatewayRefusal`); any other error goes to the caller's `fallback`, so a wallet rejection or a storage node's answer keeps its own words. No wrapper around the SDK's `fetch` was needed: the SDK error already carries the status and the parsed body (FU-0280).
+
+### Changed
+
+- `@meddleware/access-gate-gateway-client` is `^0.0.26`.
+
 ## [0.0.38] - 2026-12-12
 
 ### Added

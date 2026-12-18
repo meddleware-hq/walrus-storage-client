@@ -58,7 +58,7 @@ src/limits.ts   epoch and tip-cap validation (assertEpochs, assertTipCapMist), M
 src/upload.ts   uploadBytes, createUploadFlow (browser-safe multi-step), uploadImageBytes, createBlobUploadFlow, LONG_TERM_EPOCHS (200)
 src/manage.ts   extendBlobLifetime, setBlobAttributes, readBlobAttributes (+ *Transaction variants returning an unsigned Transaction)
 src/query.ts    fetchOwnedWalrusBlobs (dynamic type resolution)
-src/access.ts   challenge/proof construction for the NFT-gated relay (createRelayAccessToken, buildAccessProofToken, fetchRelayChallenge)
+src/access.ts   challenge/proof construction for the NFT-gated relay (createRelayAccessToken, buildAccessProofToken, fetchRelayChallenge) and uploadFailureMessage (plain words for a gateway refusal)
 src/flow.ts     `./flow`: runBlobUpload and the resume conventions; conflict handling via access-gate-gateway-client's parseGatewayError
 src/http.ts     `./http`: publisher store and aggregator read over fetch; https only, bounded responses, no redirects
 src/node.ts     `./node`: Node-only filesystem upload (uploadLocalFile)

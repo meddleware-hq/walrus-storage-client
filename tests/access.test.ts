@@ -92,3 +92,21 @@ describe('relay access proof', () => {
     expect(sign).not.toHaveBeenCalled()
   })
 })
+
+// FU-0280: the one place an app turns an upload failure into words. A gateway refusal reads from the table (never a status), anything else keeps the caller's text.
+describe('uploadFailureMessage', () => {
+  /** An error shaped like the SDK relay client's: a status and the gateway's parsed body in `error`. */
+  const refused = (status: number, body: unknown) => Object.assign(new Error(`${status} raw text`), { status, error: body })
+  it('shows the gateway refusal as a sentence and a next step', async () => {
+    const { uploadFailureMessage } = await import('../src/access.js')
+    const text = uploadFailureMessage(refused(429, { error: 'rate limit exceeded' }), (e) => String(e))
+    expect(text).toMatch(/too many requests/i)
+    expect(text).toMatch(/try again/i)
+    expect(text).not.toMatch(/429|raw text/)
+  })
+  it('keeps the fallback for an error that is not a gateway refusal', async () => {
+    const { uploadFailureMessage } = await import('../src/access.js')
+    expect(uploadFailureMessage(new Error('wallet rejected'), (e) => `fallback: ${(e as Error).message}`)).toBe('fallback: wallet rejected')
+    expect(uploadFailureMessage(refused(400, { error: { message: 'bad tip' } }), () => 'own words')).toBe('own words')
+  })
+})

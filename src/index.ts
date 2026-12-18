@@ -73,6 +73,7 @@ export {
   buildAccessProofToken,
   fetchRelayChallenge,
   createRelayAccessToken,
+  uploadFailureMessage,
 } from './access.js'
 export type { RelayChallenge, AccessProofInput, PersonalMessageSigner, SuiNetwork } from './access.js'
 
