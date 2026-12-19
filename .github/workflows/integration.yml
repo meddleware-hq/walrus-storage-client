@@ -33,7 +33,7 @@ jobs:
       - name: Checkout access-gate-sui (sibling, for the localnet gate deploy)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: meddleware-org/access-gate-sui
+          repository: meddleware-hq/access-gate-sui
           # The commit of the access-gate-sui v0.0.17 tag (a SHA, not a moving ref): the package the platform runs, built with the Sui toolchain this harness installs (the
           # publish script refuses a Published.toml recorded with another one). The ACCESS_GATE_REF repository variable overrides it to test another access_gate.
           ref: ${{ vars.ACCESS_GATE_REF || 'b7512c6dcbac78ab3ec6837138bb65b186d4032f' }}
