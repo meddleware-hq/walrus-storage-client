@@ -180,7 +180,7 @@ wait_until() {
     if (( $(date +%s) - start >= timeout )); then die "timed out waiting for: ${label}"; fi
     sleep 2
   done
-  log "ready: ${label}"
+  log "ready: ${label} ($(( $(date +%s) - start )) s)"
 }
 
 # Extract a scalar from a YAML file without a yaml dependency (simple `key: value` lines).

@@ -74,8 +74,26 @@ if [ "${DEPLOY_STATE}" != "exited:0" ]; then
   die "the upstream walrus-deploy step failed — see the log above."
 fi
 
-# 5. Wait for the host-published Sui faucet to answer.
-wait_until 180 "Sui faucet (${LN_FAUCET_URL})" \
+# 5. Wait for the host-published Sui faucet to answer. The nightly runs failed here about one night in three (2026-12-12 to 2026-12-19:
+#    "timed out waiting for: Sui faucet") with nothing in the log to say why, so on a failure the containers' state and the tail of the Sui
+#    container's log are printed first (the cause is then in the next red run), and the wait is 300 s (a slow runner is the likely cause; the
+#    time the faucet needed is logged by wait_until when it succeeds, so a 180 to 300 s answer shows up as the explanation).
+faucet_diagnostics() {
+  local rc=$?
+  [ "${rc}" -eq 0 ] && return 0
+  warn "the Sui faucet did not answer; containers and the Sui container's log follow"
+  testbed_compose ps 2>&1 | sed 's/^/    /' >&2 || true
+  for c in $(dock ps -a --format '{{.Names}}' 2>/dev/null | grep -i -E 'sui|faucet' || true); do
+    warn "last 60 lines of ${c}"
+    dock logs --tail 60 "${c}" 2>&1 | sed 's/^/    /' >&2 || true
+  done
+  return "${rc}"
+}
+# The EXIT trap runs the diagnostics only when the script is leaving with a failure (die exits 1).
+trap faucet_diagnostics EXIT
+wait_until 300 "Sui faucet (${LN_FAUCET_URL})" \
   bash -c "curl -fsS -o /dev/null -X POST '${LN_FAUCET_URL}' -H 'Content-Type: application/json' -d '{\"FixedAmountRequest\":{\"recipient\":\"0x0000000000000000000000000000000000000000000000000000000000000000\"}}' || curl -fsS -o /dev/null '${LN_RPC_URL}'"
+# The faucet answered: the diagnostics are not needed any more.
+trap - EXIT
 
 log "testbed up. Next: bash scripts/bootstrap-localnet.sh"
