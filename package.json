@@ -60,7 +60,7 @@
     "lint": "npm run lint:js"
   },
   "dependencies": {
-    "@meddleware/access-gate-gateway-client": "^0.0.26"
+    "@meddleware/access-gate-gateway-client": "^0.0.27"
   },
   "devDependencies": {
     "@mysten/sui": "^3.1.1",
