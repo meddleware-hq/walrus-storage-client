@@ -1,0 +1,23 @@
+{
+  "$schema": "https://jsr.io/schema/config-file.v1.json",
+  "name": "@meddleware/walrus-storage-client",
+  "version": "0.0.41",
+  "license": "0BSD",
+  "exports": {
+    ".": "./src/index.ts",
+    "./flow": "./src/flow.ts",
+    "./export": "./src/export.ts",
+    "./http": "./src/http.ts",
+    "./node": "./src/node.ts"
+  },
+  "publish": {
+    "include": [
+      "src",
+      "schemas",
+      "README.md",
+      "LICENSE",
+      "CHANGELOG.md",
+      "jsr.json"
+    ]
+  }
+}

@@ -45,6 +45,14 @@ jobs:
       - name: Type-check
         run: npm run type-check
 
+      # The version in package.json and the one in jsr.json must be the same number, so npm and JSR never disagree.
+      - name: npm and JSR versions match
+        run: npm run check:versions
+
+      # Type, slow-type and file checks as JSR would run them; nothing is published (and the JSR package need not exist yet).
+      - name: JSR dry run
+        run: npx --no-install jsr publish --dry-run
+
       # eslint with the TypeScript rule set (there are no Vue files in this package; localnet/ is not linted).
       - name: Lint JS (eslint)
         run: npm run lint:js

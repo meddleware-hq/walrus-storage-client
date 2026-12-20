@@ -95,7 +95,7 @@ export function extendBlobLifetimeTransaction(
   client: WalrusClient,
   blobObjectId: string,
   options: ExtendOptions,
-) {
+): Promise<Transaction> {
   return client.walrus.extendBlobTransaction({ blobObjectId, ...options })
 }
 
@@ -124,7 +124,7 @@ export interface CertifyOptions {
  * @param options The blob ids + the base64 certificate captured at upload time.
  * @returns An unsigned `Transaction`.
  */
-export function certifyBlobTransaction(client: WalrusClient, options: CertifyOptions) {
+export function certifyBlobTransaction(client: WalrusClient, options: CertifyOptions): Transaction {
   // `deletable` must match how the blob was registered, or the on-chain call aborts; our uploads register non-deletable, hence the default.
   return client.walrus.certifyBlobTransaction({
     blobId: options.blobId,
@@ -220,7 +220,7 @@ export function setBlobAttributesTransaction(
   client: WalrusClient,
   blobObjectId: string,
   attributes: Record<string, string | null>,
-) {
+): Promise<Transaction> {
   // The SDK reads the current attributes to diff against; a null value deletes a key.
   return client.walrus.writeBlobAttributesTransaction({ blobObjectId, attributes })
 }

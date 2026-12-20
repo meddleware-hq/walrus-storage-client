@@ -9,6 +9,7 @@
  * resumable, retained flow with relay access is in `flow.ts`.
  */
 import { WalrusFile } from '@mysten/walrus'
+import type { WriteBlobFlow, WriteFilesFlow } from '@mysten/walrus'
 import type { Signer } from '@mysten/sui/cryptography'
 import type { createWalrusClient } from './client.js'
 import { MAX_SINGLE_RESERVATION_EPOCHS, assertEpochs } from './limits.js'
@@ -108,7 +109,7 @@ export function createUploadFlow(
   contents: Uint8Array,
   identifier: string,
   options: UploadOptions = {},
-) {
+): WriteFilesFlow {
   // Only the tags matter here: the epochs and deletable flag are passed to the flow's `register` step by the caller.
   const file = WalrusFile.from({ contents, identifier, tags: options.tags })
   return client.walrus.writeFilesFlow({ files: [file] })
@@ -156,7 +157,7 @@ export async function uploadImageBytes(
  * const { blobId } = await flow.getBlob()                   // use walrusBlobUrl(network, blobId)
  * ```
  */
-export function createBlobUploadFlow(client: WalrusClient, contents: Uint8Array) {
+export function createBlobUploadFlow(client: WalrusClient, contents: Uint8Array): WriteBlobFlow {
   // The SDK's flow object; its steps are listed in the comment above.
   return client.walrus.writeBlobFlow({ blob: contents })
 }

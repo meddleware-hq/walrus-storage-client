@@ -130,3 +130,39 @@ jobs:
               fi
             fi
           fi
+
+  # JSR in its own job, so the npm job's OIDC token is never in scope of the JSR CLI (and the reverse). It fails until the JSR package exists and is linked to this repository (the maintainer creates it); the npm job does not wait for it.
+  publish-jsr:
+    name: JSR (@meddleware/walrus-storage-client)
+    needs: [verify, localnet-gate]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # JSR OIDC
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+      # The JSR CLI is a pinned devDependency of the package.
+      - name: Install dependencies
+        run: npm ci
+      # A tag that names a different version than jsr.json would publish the wrong number.
+      - name: Tag matches the package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION=$(node -p "require('./jsr.json').version")
+          if [ "${TAG#v}" != "$VERSION" ]; then
+            echo "::error::tag ${TAG} does not match jsr.json version ${VERSION}"
+            exit 1
+          fi
+      # Idempotent like the npm job: re-running a release never fails because a version is already live.
+      - name: Publish to JSR (OIDC, idempotent)
+        run: |
+          VERSION=$(node -p "require('./jsr.json').version")
+          if curl -sf "https://api.jsr.io/scopes/meddleware/packages/walrus-storage-client/versions/${VERSION}" > /dev/null; then
+            echo "::notice::walrus-storage-client ${VERSION} already published to JSR — skipping"
+          else
+            npx --no-install jsr publish
+          fi

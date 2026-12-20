@@ -52,6 +52,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "prepublishOnly": "npm run build",
+    "check:versions": "node scripts/check-versions.mjs",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -63,6 +64,7 @@
     "@meddleware/access-gate-gateway-client": "^0.0.27"
   },
   "devDependencies": {
+    "jsr": "0.16.1",
     "@mysten/sui": "^3.1.1",
     "@mysten/walrus": "^2.0.4",
     "@types/node": "~26.6.5",

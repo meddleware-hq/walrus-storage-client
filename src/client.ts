@@ -11,7 +11,8 @@
 import { SuiGrpcClient } from '@mysten/sui/grpc'
 import { walrus, TESTNET_WALRUS_PACKAGE_CONFIG, MAINNET_WALRUS_PACKAGE_CONFIG } from '@mysten/walrus'
 import { assertTipCapMist } from './limits.js'
-import type { WalrusPackageConfig } from '@mysten/walrus'
+import type { WalrusClient, WalrusPackageConfig } from '@mysten/walrus'
+import type { ClientWithExtensions } from '@mysten/sui/client'
 
 // Re-exported so a consumer can read the bundled ids (for display or a drift check) without a second import.
 export { TESTNET_WALRUS_PACKAGE_CONFIG, MAINNET_WALRUS_PACKAGE_CONFIG }
@@ -64,7 +65,7 @@ export function walrusBlobUrl(
 }
 
 /** Return the Walrus on-chain package config for the given network. */
-export function getWalrusPackageConfig(network: WalrusNetwork) {
+export function getWalrusPackageConfig(network: WalrusNetwork): { systemObjectId: string; stakingPoolId: string } {
   // Anything that is not mainnet is the testnet config (the type allows only those two).
   return network === 'mainnet' ? MAINNET_WALRUS_PACKAGE_CONFIG : TESTNET_WALRUS_PACKAGE_CONFIG
 }
@@ -138,7 +139,7 @@ export function createWalrusClient({
   uploadRelayAuthToken,
   uploadRelayMaxTipMist = DEFAULT_UPLOAD_RELAY_MAX_TIP_MIST,
   disableUploadRelay = false,
-}: CreateWalrusClientOptions = {}) {
+}: CreateWalrusClientOptions = {}): ClientWithExtensions<{ walrus: WalrusClient }, SuiGrpcClient> {
   // Validate the tip cap first: a zero, negative or fractional cap would make the SDK refuse every relay or accept any tip.
   assertTipCapMist(uploadRelayMaxTipMist)
   // localnet has no bundled RPC/relay default — the caller must supply rpcUrl (and, for uploads,
