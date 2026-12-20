@@ -5,11 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.42] - 2026-12-20
 
 ### Added
 
 - Published to JSR as well as npm: `jsr.json`, a `check:versions` script and a JSR dry run in CI, and a `publish-jsr` job in the release workflow (it fails until the maintainer has created the JSR package). Seven public functions got explicit return types, which JSR requires.
+
+### Changed
+
+- `@meddleware/access-gate-gateway-client` is `^0.0.28` (the release published today).
 
 ## [0.0.41] - 2026-12-19
 

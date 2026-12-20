@@ -1,6 +1,6 @@
 {
   "name": "@meddleware/walrus-storage-client",
-  "version": "0.0.41",
+  "version": "0.0.42",
   "homepage": "https://docs.meddleware.co.uk/blockchain/sui/walrus-storage/",
   "type": "module",
   "description": "Walrus decentralised storage client and asset management utilities for Sui applications.",
@@ -61,7 +61,7 @@
     "lint": "npm run lint:js"
   },
   "dependencies": {
-    "@meddleware/access-gate-gateway-client": "^0.0.27"
+    "@meddleware/access-gate-gateway-client": "^0.0.28"
   },
   "devDependencies": {
     "jsr": "0.16.1",
