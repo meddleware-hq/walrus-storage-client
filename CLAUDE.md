@@ -70,7 +70,8 @@ localnet/       Docker localnet harness (not published)
 `npm run type-check`, `npm run lint`, `npm test`, `npm run build` (declarations into `dist/`), `npm run test:integration` (localnet suite;
 needs `localnet/scripts/up.sh` + `bootstrap-localnet.sh` first). Licence: 0BSD; Node.js >= 24 (`engines`) and browsers (via Vite).
 
-Release (CI on a `v*` tag, npm trusted publishing, `npm-publish.yml`; `prepublishOnly` rebuilds the declarations):
+Release (on a `v*` tag `npm-publish.yml` reads the green CI run of the tagged commit and runs the CI only when there is none; npm trusted publishing;
+`prepublishOnly` rebuilds the declarations):
 
 1. Bump `version` in `package.json` and the lockfile root entry (`npm version patch --no-git-tag-version`; patch bumps only until mainnet).
 2. Add a `CHANGELOG.md` entry.
