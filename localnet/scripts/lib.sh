@@ -44,10 +44,10 @@ export WALRUS_IMAGE_NAME="${WALRUS_IMAGE_NAME:-mysten/walrus-service:${WALRUS_RE
 # The Sui node image (validators + faucet + fullnode). The upstream compose uses the floating
 # `mysten/sui-tools:mainnet` tag, which moves with every mainnet release: on 2026-10-21 it moved to a
 # build that serves gRPC only (JSON-RPC answers 404), which silently broke the WAL lookup below and
-# turned the nightly red. Pinned by digest (tag mainnet-v1.85.2, moved from 1.82.3 on 2026-12-12: the 3.x SDK the harness now uses refuses a node older than the one that sends the list watermark's
+# turned the nightly red. Pinned by digest (tag mainnet-v1.86.1, moved from 1.85.2 on 2026-12-24 with the CLI pin, workspace FU-0331; from 1.82.3 on 2026-12-12: the 3.x SDK the harness now uses refuses a node older than the one that sends the list watermark's
 # cursor position, "servers that predate cursor positions") so a Sui release can no longer change the testbed under us; move it deliberately (the Sui CLI that CI installs only has to speak gRPC to it).
 # testbed.override.yml applies it to the sui-localnet service.
-export SUI_TOOLS_IMAGE="${SUI_TOOLS_IMAGE:-mysten/sui-tools:mainnet-v1.85.2@sha256:3809955a2f449d54a6c2351cc8ad534c4b3a293cb7e6f0cc833629e46c417ffb}"
+export SUI_TOOLS_IMAGE="${SUI_TOOLS_IMAGE:-mysten/sui-tools:mainnet-v1.86.1@sha256:701de325c75ebb24342fc36dfeb6443bfc433b03ce2b7d5e5b8cd241684a9897}"
 # The upstream compose that stands up Sui (validators + faucet + fullnode) + 4 walrus nodes.
 UPSTREAM_COMPOSE="${LN_UPSTREAM}/docker/local-testbed/docker-compose.yaml"
 # Our override — publishes the Sui fullnode + faucet ports to the host (upstream exposes none).
