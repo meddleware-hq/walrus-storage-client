@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CI: the green-CI read is pinned to the web-foundation commit that refuses a tag on a commit that is not on main, even when the CI fallback would pass (workspace FU-0361).
 - CI: a release reads the green CI result instead of running the checks again in its own `verify` job; `node-ci.yml` can be called by the release (`workflow_call`) for a commit that has no green run.
 
 ## [0.0.42] - 2026-12-20
