@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Localnet harness: the access_gate publish allows the toolchain change (the harness runs Sui 1.86.1, the package's testnet record says 1.85.2), then restores the sibling's `Published.toml`. The nightly had been red since the 1.86.1 pin, which also held back the v0.0.43 npm publish.
+
 ## [0.0.43] - 2026-12-25
 
 ### Changed

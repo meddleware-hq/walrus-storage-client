@@ -238,7 +238,14 @@ sui client switch --address "${TEST_ADDR}" >/dev/null 2>&1 || true
 AG_DIR="${LN_ROOT}/../../access-gate-sui"
 [ -f "${AG_DIR}/scripts/publish.sh" ] || die "access-gate-sui not checked out at ${AG_DIR}"
 log "publishing access_gate to localnet + creating a gate…"
-( cd "${AG_DIR}" && ./scripts/publish.sh localnet --create-gate )
+# The harness runs the Sui CLI the networks run now (pinned in integration.yml), while access-gate-sui's Published.toml records the toolchain of its
+# testnet publish, which publish.sh also applies to localnet; a throwaway localnet chain is a fresh publish, so the toolchain change is allowed
+# here only. publish.sh then records a localnet entry in Published.toml: the checkout's own copy is restored, so a local run leaves it clean.
+cp "${AG_DIR}/Published.toml" "${LN_ROOT}/.published-toml.bak"
+ag_rc=0
+( cd "${AG_DIR}" && ALLOW_TOOLCHAIN_CHANGE=1 ./scripts/publish.sh localnet --create-gate ) || ag_rc=$?
+cp "${LN_ROOT}/.published-toml.bak" "${AG_DIR}/Published.toml" && rm -f "${LN_ROOT}/.published-toml.bak"
+[ "$ag_rc" = 0 ] || die "access_gate publish to localnet failed (exit ${ag_rc})"
 # publish.sh writes .env.localnet in the access-gate-sui dir; harvest the ids it recorded.
 AG_ENV="${AG_DIR}/.env.localnet"
 [ -f "${AG_ENV}" ] || die "expected ${AG_ENV} from access_gate publish"
