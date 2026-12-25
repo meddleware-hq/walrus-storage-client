@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Localnet harness: the Sui node image is `mysten/sui-tools:mainnet-v1.86.1`, pinned by digest, the same release as the CLI.
+- Localnet harness: Walrus testnet-v1.62.0, the release the platform's relay and publisher run (checkout commit `5c1f647…`, walrus-service and upload-relay images pinned by digest; workspace FU-0378).
 - CI: the Sui CLI is pinned to 1.86.1 (testnet-v1.86.1, binary checksum `2eff15ea…`), the release both networks run since 2026-12-16 (protocol 147); 1.85.2 refused to serialise an upgrade there (workspace FU-0331).
 - CI: the green-CI read is pinned to the web-foundation commit that refuses a tag on a commit that is not on main, even when the CI fallback would pass (workspace FU-0361).
 - CI: a release reads the green CI result instead of running the checks again in its own `verify` job; `node-ci.yml` can be called by the release (`workflow_call`) for a commit that has no green run.
